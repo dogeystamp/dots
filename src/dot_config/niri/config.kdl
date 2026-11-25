@@ -76,8 +76,6 @@ layout {
 	preset-column-widths {
         proportion 0.33333
         proportion 0.5
-        proportion 0.25
-        fixed 640
         proportion 0.66667
 	}
 
@@ -454,6 +452,10 @@ binds {
 }
 
 recent-windows {
+}
+
+overview {
+    zoom 0.33
 }
 
 hotkey-overlay {
