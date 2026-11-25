@@ -16,7 +16,7 @@ function M.test(input_before, input_after, keypresses, expected)
         enter_insert_command = 'a'
     end
     -- run test (enter insert mode first)
-    vim.api.nvim_feedkeys(enter_insert_command .. keypresses, "xt", true)
+    vim.api.nvim_feedkeys(enter_insert_command .. keypresses, "xt", false)
     local line = vim.api.nvim_get_current_line()
     if line != expected then
         error("got " .. line .. " instead of " .. expected)
@@ -48,6 +48,8 @@ function M.test_suite()
     -- should not trigger:
     M.test("", "())", "(", "(())")  -- completing a bracket; should not do ()())
     M.test("", "abcd)", "(", "(abcd)")  -- completing a bracket; should not do ()abcd)
+    M.test("", "1234)", "(", "(1234)")
+    M.test("", "'')", "(", "('')")
     M.test("\\", "", "(", "\\(")  -- escaped bracket
 
 
@@ -59,18 +61,34 @@ function M.test_suite()
     M.test("", "abcd'", "'", "'abcd'")
     M.test("'abcd", "", "'", "'abcd'")
     M.test("\\", "", "'", "\\'")
+    M.test("\\", "", "'", "\\'")
+
+    -- ANGLE BRACKETS
+    -- should trigger:
+    M.test("Arc", "", "<", "Arc<>")
+    -- should not trigger:
+    M.test("1 ", " 3", "<", "1 < 3")  -- less than
+    M.test("var ", " 3", "<", "var < 3")
+    -- closing:
+    M.test("<", ">", ">", "<>")
 
     vim.cmd[[q!]]
 
-
     -- TYPST
-    vim.cmd.new()
-    vim.o.ft = "typst"
+    vim.cmd.new("test.typ")
 
     M.test("", "/", "(", "()/")  -- fraction
     M.test("/", "", "(", "/()")
     M.test("", "`", "(", "()`")  -- end of inline code block
     M.test("", "", "$", "$$") -- math block
+
+    -- $ should not trigger:
+    M.test("$x$", "", "'s", "$x$'s") -- possessive 's
+    M.test("$abcd", "", "$", "$abcd$")
+    M.test("", "abcd$", "$", "$abcd$")
+    M.test("$1234", "", "$", "$1234$")
+    M.test("", "1234$", "$", "$1234$")
+    M.test("", "^2", "(", "()^2") -- bracket before superscript
 
     vim.cmd[[q!]]
 

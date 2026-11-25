@@ -185,42 +185,52 @@ end, {})
 --- auto-pair brackets
 ------------------------------
 
-add_lazy(function()
-    vim.cmd.packadd("mini.pairs")
-    local MiniPairs = require("mini.pairs")
+-- not lazy-loaded because filetype augroups need the plugin setup first
+-- additional startup time seems negligible.
+vim.cmd.packadd("mini.pairs")
+local MiniPairs = require("mini.pairs")
 
-    -- principles for completion:
-    -- * complete conservatively
-    -- * avoid having to use CTRL-V to cancel completion
-    -- * do what's expected
+-- principles for completion:
+-- * complete conservatively
+-- * avoid having to use CTRL-V to cancel completion
+-- * do what's expected
 
-    local patt = '^[^\\][%s%)%]%}%]%|,%$%;%/%.%`]+$'
-    local patt_closeopen = '^[^\\%a%)%]%}%]][^%(%[%{%[%w]$'
-    MiniPairs.setup(
-        {
-            modes = { insert = true, command = false, terminal = false },
+-- test cases in test_autopairs.lua
 
-            -- see |MiniPairs.map| for help.
-            mappings = {
-                ['('] = { action = 'open', pair = '()', neigh_pattern = patt },
-                ['['] = { action = 'open', pair = '[]', neigh_pattern = patt },
-                ['{'] = { action = 'open', pair = '{}', neigh_pattern = patt },
+local patt = '^[^\\][%s%)%]%}%]%|,%$%;%/%.%`%^]$'
+local patt_closeopen = '^[^\\%w%)%]%}%]%$][^%(%[%{%[%w]$'
+MiniPairs.setup(
+    {
+        modes = { insert = true, command = false, terminal = false },
 
-                [')'] = { action = 'close', pair = '()', neigh_pattern = patt },
-                [']'] = { action = 'close', pair = '[]', neigh_pattern = patt },
-                ['}'] = { action = 'close', pair = '{}', neigh_pattern = patt },
+        -- see |MiniPairs.map| for help.
+        mappings = {
+            ['('] = { action = 'open', pair = '()', neigh_pattern = patt },
+            ['['] = { action = 'open', pair = '[]', neigh_pattern = patt },
+            ['{'] = { action = 'open', pair = '{}', neigh_pattern = patt },
+            ['<'] = { action = 'open', pair = '<>', neigh_pattern = "^[%w]" },
 
-                ['$'] = { action = 'closeopen', pair = '$$', neigh_pattern = patt_closeopen },
-                ['"'] = { action = 'closeopen', pair = '""', neigh_pattern = patt_closeopen, register = { cr = false } },
-                ["'"] = { action = 'closeopen', pair = "''", neigh_pattern = patt_closeopen, register = { cr = false } },
-                ['`'] = { action = 'closeopen', pair = '``', neigh_pattern = patt_closeopen, register = { cr = false } },
-            },
-        }
-    )
-    MiniPairs.map_buf(0, 'i', '$', {
-        action = 'closeopen', pair = '$$',
-    })
-end, {})
+            [')'] = { action = 'close', pair = '()', neigh_pattern = patt },
+            [']'] = { action = 'close', pair = '[]', neigh_pattern = patt },
+            ['}'] = { action = 'close', pair = '{}', neigh_pattern = patt },
+            ['>'] = { action = 'close', pair = '<>' },
+
+            ['"'] = { action = 'closeopen', pair = '""', neigh_pattern = patt_closeopen, register = { cr = false } },
+            ["'"] = { action = 'closeopen', pair = "''", neigh_pattern = patt_closeopen, register = { cr = false } },
+            ['`'] = { action = 'closeopen', pair = '``', neigh_pattern = patt_closeopen, register = { cr = false } },
+        },
+    }
+)
+vim.api.nvim_create_autocmd(
+    'FileType',
+    {
+        pattern = 'typst',
+        callback = function()
+            MiniPairs.map_buf(0, 'i', '$', { action = 'closeopen', pair = '$$', neigh_pattern = patt_closeopen })
+        end
+    }
+)
+
 
 ------------------------------
 -- code folding
