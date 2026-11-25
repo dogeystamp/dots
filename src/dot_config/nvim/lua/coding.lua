@@ -194,24 +194,7 @@ add_lazy(function()
     -- * avoid having to use CTRL-V to cancel completion
     -- * do what's expected
 
-    -- allow completing open brackets when:
-    -- * (|)
-    -- * abcd|
-    -- * |
-    -- but not:
-    -- * |()
-    -- * |abcd
-    -- * \|
-    local patt = '^[^\\][%s%)%]%}%]]+$'
-
-    -- allow completing open/close quotes when:
-    -- * (|)
-    -- * |
-    -- but not:
-    -- * |()
-    -- * |abcd
-    -- * abcd|
-    -- * \|
+    local patt = '^[^\\][%s%)%]%}%]%|,%$%;%/%.%`]+$'
     local patt_closeopen = '^[^\\%a%)%]%}%]][^%(%[%{%[%w]$'
     MiniPairs.setup(
         {
