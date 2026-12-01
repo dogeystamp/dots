@@ -1,6 +1,6 @@
 set statusbar-home-tilde true
 
-set adjust-open height
+set adjust-open best-fit
 set single-page-mode true
 
 set font "IBM Plex Mono 12"
@@ -24,5 +24,4 @@ set guioptions ""
 set render-loading false
 
 set selection-clipboard clipboard
-
-set database sqlite
+set database null
