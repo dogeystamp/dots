@@ -48,7 +48,7 @@ vim.cmd.packadd("fzf")
 vim.cmd.packadd("fzf.vim")
 -- fzf is configured to use fd on this system, which respects gitignore
 keymap("<localleader>f", vim.cmd.Files)
-keymap("<localleader>b", vim.cmd.Buffers)
+keymap("<localleader>m", vim.cmd.Buffers)
 keymap("<localleader>j", vim.cmd.Jumps)
 keymap("<localleader>g", ":GFiles?<Enter>")
 keymap("<localleader>h", vim.cmd.History) -- notably different from Helix bind here
