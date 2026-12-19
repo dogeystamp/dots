@@ -4,9 +4,7 @@ return {
             { i(1, "expr") })),
     s({ trig = "str", desc = "triple-quote string" },
         fmt([[
-            """
-            {}
-            """
+            """{}"""
         ]],
             { i(0) })),
 }
