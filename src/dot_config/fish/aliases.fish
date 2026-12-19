@@ -128,3 +128,7 @@ end
 function mtx --description "open matrix in single instance"
     pgrep -u $USER iamb; or iamb
 end
+
+function ce --description "calendar event edit"
+    khal edit --show-past -f "{calendar-color}{bold}{title}{reset} — {start-style} {end-style} {start-date} {location} {description-separator} {description}" $argv
+end

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Persistent and updated calendar display
+
+clear
+
+UPDATE_TIME=0
+(
+    # initial render
+    echo "$(date +"%s")"
+
+    # filesystem events
+    inotifywait --quiet --monitor --recursive --event close_write,create,delete,move \
+        --format "%T" --timefmt "%s" \
+        ~/.local/share/calendars &
+
+    # update regularly
+    while sleep 60; do
+        echo "$(date +"%s")"
+    done &
+) \
+| while read EVTIME; do
+    if test "$EVTIME" -gt "$UPDATE_TIME"; then
+        UPDATE_TIME="$(date +"%s")"
+        DATA="$(
+            khal --color list $@
+        )"
+        clear
+        printf "%s" "$DATA"
+    fi
+done
+reset

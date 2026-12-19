@@ -6,7 +6,7 @@ if command -v khal > /dev/null
 	# list current event, except all day events
 	khal list \
 		-df "" \
-		-f "{cancelled}{title} | {location} ({start-style} {to-style} {end-style})" \
+		-f "{cancelled}{title} | {end-style} {location}" \
 		now now \
 		| grep -v -- "- →)" \
 		| grep -v -- "(→ -" \
@@ -15,7 +15,7 @@ if command -v khal > /dev/null
         | read -z DATA
     if ! test -e "$CACHE_PATH" || ! printf "%s" "$DATA" | diff - $CACHE_PATH > /dev/null
         printf "%s" "$DATA" > "$CACHE_PATH"
-        notify-send -a "CAL" "→ $(printf "%s" "$DATA" | head -n 1)"
+        notify-send -a "CAL" "$(printf "%s" "$DATA" | head -n 1)"
     end
     printf "%s" "$DATA"
 end

@@ -67,8 +67,7 @@ layout {
 	struts {
 		left 10
 		right 10
-		top -15    // space for the bar
-		bottom -15 // space for the bar
+		top -25    // space for the bar
 	}
 
     default-column-width { proportion 0.33333; }

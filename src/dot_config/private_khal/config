@@ -13,3 +13,6 @@ longdatetimeformat = %Y-%m-%d %H:%M
 
 [default]
 default_calendar = Personal
+
+[view]
+agenda_event_format = "{calendar-color}█{reset} {cancelled}{start-end-time-style} {url}{url-separator}{title}{repeat-symbol}{alarm-symbol}{description-separator}{description}"

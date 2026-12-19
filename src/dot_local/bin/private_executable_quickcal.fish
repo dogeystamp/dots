@@ -12,6 +12,9 @@
 #
 # The contents of the text buffer will be copied to your clipboard, so that
 # if khal fails, you won't lose the contents.
+#
+# A random URL will be assigned to the event (like a jj change id)
+# so you can easily `khal edit` specific events.
 
 set TMPFILE (mktemp --suffix=.khal)
 
@@ -36,7 +39,8 @@ for line in (cat "$TMPFILE" | string trim | string split "\n")
         continue
     end
 	if test -n "$line"
-		khal new $argv (echo "$line" | string split (printf "\t")); or die $status
+        set EVENT_ID (openssl rand -hex 4 | tr "0123456789abcdef" 'zyxwvutsrqponmlk' | head -c 5)
+		khal new --url "@$EVENT_ID" $argv (echo "$line" | string split (printf "\t")); or die $status
 	end
 end
 

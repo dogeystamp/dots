@@ -3,13 +3,7 @@
 		"layer": "top",
 		"position": "bottom",
 		"reload_style_on_change": true,
-		"modules-center": ["custom/next-event", "clock#time", "custom/track"],
-		"custom/next-event": {
-			"format": "󰃭 <small>{}</small>",
-			"exec": "$HOME/.local/bin/next_event.fish",
-			"interval": 60,
-			"escape": true
-		},
+		"modules-center": [],
 		"custom/track": {
 			"format": "{}",
 			"exec": "$HOME/.local/share/cargo/bin/timer short",
@@ -26,8 +20,14 @@
 		"position": "top",
 		"reload_style_on_change": true,
 		"modules-left": ["niri/workspaces"],
-		"modules-center": ["niri/window"],
+		"modules-center": ["custom/next-event"],
 		"modules-right": ["group/sliders", "custom/help", "cpu", "memory", "network", "bluetooth", "battery", "clock"],
+		"custom/next-event": {
+			"format": "󰃭 <small>{}</small>",
+			"exec": "$HOME/.local/bin/next_event.fish",
+			"interval": 60,
+			"escape": true
+		},
 		"clock": {
 			"format": "{:%a %d %b<small>  </small>%H:%M %Z}",
 			"tooltip-format": "{:%a %b %d, %Y (%Z / UTC%z)}",
