@@ -69,6 +69,7 @@ function M.test_suite()
     -- should not trigger:
     M.test("1 ", " 3", "<", "1 < 3")  -- less than
     M.test("var ", " 3", "<", "var < 3")
+    M.test("vector", "int>", "<", "vector<int>")
     -- closing:
     M.test("<", ">", ">", "<>")
 

@@ -208,7 +208,7 @@ MiniPairs.setup(
             ['('] = { action = 'open', pair = '()', neigh_pattern = patt },
             ['['] = { action = 'open', pair = '[]', neigh_pattern = patt },
             ['{'] = { action = 'open', pair = '{}', neigh_pattern = patt },
-            ['<'] = { action = 'open', pair = '<>', neigh_pattern = "^[%w]" },
+            ['<'] = { action = 'open', pair = '<>', neigh_pattern = "^[%w][%s]$" },
 
             [')'] = { action = 'close', pair = '()', neigh_pattern = patt },
             [']'] = { action = 'close', pair = '[]', neigh_pattern = patt },
